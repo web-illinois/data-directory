@@ -116,6 +116,12 @@ else if (Area != null && AreaSettings != null)
                     Check this box if you want a regular refresh of your information.
                 </div>
             </div>
+            <h3>Reset offices</h3>
+            <p>You can reset the office settings to their "Middle / Default" order, set to Internal, and make all offices active.</p>
+            <div class="iled-buttons-left">
+                <button class="ilw-button ilw-theme-orange-1" @onclick="ResetOffices" @onblur="RemoveMessage">Reset offices</button>
+            </div>
+
         }
         @if (AreaSettings.UrlPeopleRefreshType == PeopleRefreshTypeEnum.Custom)
         {
