@@ -88,6 +88,13 @@ namespace uofi_itp_directory.Pages.Unit {
             StateHasChanged();
         }
 
+        public async Task ResetOffices() {
+            _ = await JsRuntime.InvokeAsync<bool>("alertOnScreen", "Reseting offices");
+            var officeCount = await AreaHelper.SetOfficesToDefault(Area.Id, Area.Title, await AuthenticationStateProvider.GetUser());
+            _ = await JsRuntime.InvokeAsync<bool>("alertOnScreen", $"Number of offices set to Middle / Default order: {officeCount} ");
+            StateHasChanged();
+        }
+
         protected override async Task OnInitializedAsync() {
             Layout.Rebuild();
             var cachedAreaThinObject = CacheHelper.GetCachedArea(await AuthenticationStateProvider.GetAuthenticationStateAsync(), CacheHolder);

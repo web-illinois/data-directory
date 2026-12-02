@@ -94,6 +94,19 @@ namespace uofi_itp_directory_data.DataAccess {
             return result?.UseTagsPerOffice ?? false;
         }
 
+        public async Task<int> SetOfficesToDefault(int areaId, string areaTitle, string changedByNetId) {
+            var offices = await _directoryRepository.ReadAsync(d => d.Offices.Where(o => o.AreaId == areaId));
+            foreach (var office in offices) {
+                office.InternalOrder = 3;
+                office.IsActive = true;
+                office.CanAddPeople = true;
+                office.IsInternalOnly = true;
+                _ = await _directoryRepository.UpdateAsync(office);
+            }
+            _ = await _logHelper.CreateAreaLog(changedByNetId, "Reset offices to default", "", areaId, areaTitle);
+            return offices.Count();
+        }
+
         public async Task<int> SaveAreaFromJson(Area area) {
             return await _directoryRepository.CreateAsync(area);
         }
