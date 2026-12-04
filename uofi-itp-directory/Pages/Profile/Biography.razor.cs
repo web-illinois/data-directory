@@ -65,7 +65,7 @@ namespace uofi_itp_directory.Pages.Profile {
         public async Task Send() {
             if (Employee != null && QuillBiography != null) {
                 _ = await JsRuntime.InvokeAsync<bool>("alertOnScreen", "Information starting to update");
-                Employee.Biography = ConvertNestedLinks(await QuillBiography.GetHTML());
+                Employee.Biography = RemoveRawHtml(ConvertNestedLinks(await QuillBiography.GetHTML()));
                 _ = await EmployeeSecurityHelper.SaveEmployee(Employee, await AuthenticationStateProvider.GetUser(), "Biography: " + Employee.Biography);
                 _ = await JsRuntime.InvokeAsync<bool>("alertOnScreen", "Information updated");
             }
@@ -86,6 +86,14 @@ namespace uofi_itp_directory.Pages.Profile {
         }
 
         protected override async Task OnParametersSetAsync() => await OnInitializedAsync();
+
+        private string RemoveRawHtml(string html) {
+            return html == "\u003Cp\u003E\u003Cbr\u003E\u003C/p\u003E" ||
+                html == "<p><br></p>" ||
+                html == "<p><br/></p>" ||
+                html == "<p><br/ ></p>" ||
+                html == "<p></p>" ? "" : html;
+        }
 
         private string ConvertNestedLinks(string html) {
             if (!html.Contains("<li class=\"ql-indent-1\">")) {
