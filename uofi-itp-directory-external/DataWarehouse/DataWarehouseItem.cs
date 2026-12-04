@@ -1,14 +1,15 @@
 ﻿namespace uofi_itp_directory_external.DataWarehouse {
 
     public class DataWarehouseItem {
-        public string AddressLine1 => Street1;
-        public string AddressLine2 => UseCampusTransfer ? MailCode(Street3) : Street2 + (string.IsNullOrWhiteSpace(Street3) ? "" : " " + MailCode(Street3));
-        public string Building => UseCampusTransfer ? Street2 : "";
-        public string City => UseCampusTransfer ? "Champaign (UIUC Campus Mail)" : CityFromCampus;
+        public string AddressLine1 { get; set; } = "";
+        public string AddressLine2 { get; set; } = "";
+        public string Building { get; set; } = "";
+        public string City => UseCampusTransfer ? "Champaign" : CityFromCampus;
         public string CityFromCampus { private get; set; } = "";
         public string FirstName { get; set; } = "";
         public bool IsValid => !string.IsNullOrWhiteSpace(FirstName) || !string.IsNullOrWhiteSpace(LastName);
         public string LastName { get; set; } = "";
+        public string MailCode => UseCampusTransfer ? TransferMailCode(Street3) : "";
         public string Name => IsValid ? $"{FirstName} {LastName} ({(string.IsNullOrWhiteSpace(Title) ? "N/A" : Title)})" : "";
         public string NetId { get; set; } = "";
         public string Phone { get; set; } = "";
@@ -24,6 +25,23 @@
         public string ZipFromCampus { private get; set; } = "";
         private bool UseCampusTransfer => CityFromCampus.Equals("UIUC Campus Mail", StringComparison.OrdinalIgnoreCase);
 
-        internal static string MailCode(string address) => string.IsNullOrWhiteSpace(address) ? "" : " (mail code " + address.Replace("M/C ", "").Replace("M/C", "").Trim() + ")".Trim();
+        public void TransferUp() {
+            if (UseCampusTransfer) {
+                if (ContainsCity(Street2)) {
+                    AddressLine1 = Street1;
+                } else if (string.IsNullOrWhiteSpace(Street2)) {
+                    AddressLine1 = Street1;
+                } else {
+                    Building = Street1;
+                    AddressLine1 = Street2;
+                }
+            }
+        }
+
+        internal static bool ContainsMailCode(string address) => address.Contains("M/C", StringComparison.OrdinalIgnoreCase);
+
+        internal static bool ContainsCity(string address) => address.Contains("Champaign", StringComparison.OrdinalIgnoreCase) || address.Contains("Urbana", StringComparison.OrdinalIgnoreCase);
+
+        internal static string TransferMailCode(string address) => ContainsMailCode(address) ? "M/C " + address.Replace("M/C ", "").Replace("M/C", "").Trim() : "";
     }
 }

@@ -29,6 +29,7 @@ namespace uofi_itp_directory_search.LoadHelper {
             LinkName = directoryEmployee.NameLinked,
             LinkedInUrl = ChooseFirstNonBlank(expertsProfile.LinkedIn, directoryEmployee.EmployeeActivities.FirstOrDefault(a => a.Type == dM.ActivityTypeEnum.Link && a.Url.ToLower().Contains("linkedin.com"))?.Url),
             LastUpdated = DateTime.Now,
+            MailCode = dataWarehouseItem.MailCode,
             NetId = directoryEmployee.NetIdTruncated,
             Phone = directoryEmployee.UseAlternateContactAsPrimary ? directoryEmployee.AlternateContactPhone : directoryEmployee.IsPhoneHidden ? "" : ChooseFirstNonBlank(directoryEmployee.Phone, dataWarehouseItem.PhoneFull),
             PreferredPronouns = directoryEmployee.PreferredPronouns,

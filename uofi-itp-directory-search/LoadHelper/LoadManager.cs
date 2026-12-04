@@ -45,6 +45,7 @@ namespace uofi_itp_directory_search.LoadHelper {
                     DeleteEntry(netId, source, personSetter, sendDeleteToSearchStax);
                     return _logger.ToString();
                 }
+                edwItem.TransferUp();
                 AddLog("Getting information from WIGG Directory Application");
                 var employee = await _employeeHelper.GetEmployeeReadOnly(netId, source);
                 if (employee == null || employee.JobProfiles.Count == 0) {
