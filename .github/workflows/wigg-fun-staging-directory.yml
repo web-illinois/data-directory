@@ -16,7 +16,8 @@ env:
 jobs:
   build-and-deploy:
     runs-on: windows-latest
-
+    env:
+      SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
     steps:
       - name: 'Checkout GitHub Action'
         uses: actions/checkout@v4
