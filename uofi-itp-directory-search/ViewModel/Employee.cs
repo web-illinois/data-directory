@@ -72,6 +72,9 @@ namespace uofi_itp_directory_search.ViewModel {
         [JsonProperty("officejobtypelist")]
         public List<string> OfficeTitleList => JobProfiles?.Select(a => $"{a.Office.ToLowerInvariant()} {a.JobType.ToLowerInvariant()}").Distinct().ToList() ?? [];
 
+        [JsonProperty("mailcode")]
+        public string MailCode { get; set; } = "";
+
         [JsonProperty("news")]
         public List<NewsArticle> News { get; set; } = default!;
 

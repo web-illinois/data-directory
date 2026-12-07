@@ -12,7 +12,8 @@ on:
 jobs:
   build:
     runs-on: windows-latest
-
+    env:
+      SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
     steps:
       - uses: actions/checkout@v4
 

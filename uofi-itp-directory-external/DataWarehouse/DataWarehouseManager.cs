@@ -19,11 +19,10 @@ namespace uofi_itp_directory_external.DataWarehouse {
                 throw new Exception("Error accessing directory-person query: " + res.StatusCode);
             }
             using var content = res.Content;
-            var json = content.ReadAsStringAsync().Result;
+            var json = await content.ReadAsStringAsync();
             var data = JsonConvert.DeserializeObject<dynamic>(json);
             var information = data?.list[0];
-            var informationString = information?.ToString() ?? "";
-            return information?.Count == 0 || string.IsNullOrWhiteSpace(informationString) || informationString == "{}" ? new DataWarehouseItem() : new DataWarehouseItem() {
+            return (information?.Count == 0 || string.IsNullOrWhiteSpace(information?.ToString() ?? "") || (information?.ToString() == "{}")) ? new DataWarehouseItem() : new DataWarehouseItem() {
                 NetId = information?.netIds[0].netId ?? "",
                 FirstName = information?.name?.firstName?.ToString() ?? string.Empty,
                 LastName = information?.name?.lastName?.ToString() ?? string.Empty,

@@ -16,6 +16,14 @@ The system is deployed to two production environments:
   - Blazor Server application with database connection
   - Provides user interface for directory management and search
 
+## SixLabors License Key
+
+The solution uses SixLabors.ImageSharp for image processing. A license key is required for deploying a "Release" build. The key is stored in user secrets for production development.
+
+The key expires on 2027-10-13, and is License ID: ctm_01kxh0enf2h3ssqmw0asn45vnw
+
+We are using the free license for open-source projects, which is valid for this project. Go to https://licensing.sixlabors.com/ to renew the license -- I originally set up the license under jonker@illinois.edu, but you can use your own email.
+
 ## Architecture Overview
 
 ### Help Documentation
